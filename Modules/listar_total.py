@@ -10,5 +10,5 @@ def listar_total():
     total = 0 
     
     for gasto in gastos:
-        total += gasto["Valor"]
+        total += float(gasto["Valor"])
     return cantidad_gastos, total
