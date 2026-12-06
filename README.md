@@ -33,6 +33,7 @@ venv/
 .venv/
 .env
 *.tmp
+gastos.json
 ```
 
 ```bash
@@ -42,3 +43,39 @@ git push origin main
 ```
 
 ![Captura 1.2 – Primer commit y push](Imagenes/A_commit_inicial.png)
+
+En GitHub: Settings → Collaborators → Add people (agregar a colaboradora).
+
+![Captura 1.3 – Colaborador agregado en GitHub](Imagenes/A_agregar%20colaborador.png)
+
+## 2. Estudiante B – Clonar
+
+## 3. Ramas de funcionalidad
+
+**Estudiante A**
+```bash
+git checkout -b feature/registrar-gasto
+
+git add .
+git commit -m "feat: ✨ Se crea la funcionalidad de registrar gasto"
+git checkout main
+git merge --no-ff feature/registrar-gasto -m "merge: unir feature/registrar-gasto a main"
+git branch -d feature/registrar-gasto
+git push origin main
+```
+![Captura 3.1 – Rama feature/registrar-gasto (A)](Imagenes/A_creacion%20rama%20registrar%20gasto.png)
+
+## 4. Unir a main (merge)
+
+Unión feature/registrar-gasto a main:
+
+```bash
+git checkout main
+git pull origin main
+git merge feature/registrar-gasto
+git push origin main
+```
+
+![Captura 3.1 – Rama feature/registrar-gasto (A)](Imagenes/A_merge_registrar_gasto_a_main.png)
+![Captura 3.1.1 – Eliminar rama feature/registrar-gasto (A)](Imagenes/A_eliminar_rama_registrar_gasto.png)
+![Captura 3.1.2 – Push main luego de merge feature/registrar-gasto (A)](Imagenes/A_push_main_luego_de_merge_rama_registrar_gasto.png)
