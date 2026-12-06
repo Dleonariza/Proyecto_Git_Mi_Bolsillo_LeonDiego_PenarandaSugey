@@ -71,6 +71,17 @@ git push origin main
 ```
 ![Captura 3.1 – Rama feature/registrar-gasto (A)](Imagenes/A_creacion%20rama%20registrar%20gasto.png)
 
+**Estudiante B**
+```bash
+git checkout -b feature/listar-total
+git add .
+git commit -m "feat: ✨ Se crea la funcionalidad de listar_total"
+git checkout main
+git push origin main
+```
+
+![Captura 3.2 – Rama feature/listar-total (B)](Imagenes/B_crea%20rama%20listar_total.png)
+
 ## 4. Unir a main (merge)
 
 Unión feature/registrar-gasto a main:
@@ -85,3 +96,13 @@ git push origin main
 ![Captura 3.1 – Rama feature/registrar-gasto (A)](Imagenes/A_merge_registrar_gasto_a_main.png)
 ![Captura 3.1.1 – Eliminar rama feature/registrar-gasto (A)](Imagenes/A_eliminar_rama_registrar_gasto.png)
 ![Captura 3.1.2 – Push main luego de merge feature/registrar-gasto (A)](Imagenes/A_push_main_luego_de_merge_rama_registrar_gasto.png)
+
+Unión feature/listar_total a main:
+
+```bash
+git checkout main
+git pull origin main
+git merge --no-ff feature/listar_total -m "merge: unir feature/listar_total a main"
+git push origin main
+```
+![Captura 3.1.3 – Rama feature/listar-total (B)](Imagenes/B_Merge%20listar_total.png)
