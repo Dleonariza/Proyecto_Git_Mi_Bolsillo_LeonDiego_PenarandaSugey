@@ -49,6 +49,12 @@ En GitHub: Settings → Collaborators → Add people (agregar a colaboradora).
 ![Captura 1.3 – Colaborador agregado en GitHub](Imagenes/A_agregar%20colaborador.png)
 
 ## 2. Estudiante B – Clonar
+```bash
+git clone https://github.com/Dleonariza/Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey.git
+cd Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey
+```
+
+![Captura 2 – Clonar repositorio](Imagenes/B_clonar.png)
 
 ## 3. Ramas de funcionalidad
 
