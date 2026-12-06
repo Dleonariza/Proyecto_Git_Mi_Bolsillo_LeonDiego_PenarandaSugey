@@ -4,7 +4,7 @@ def listar_total():
     gastos = datos.cargar_datos()["gastos"]
     if not gastos:
         print("No hay gastos registrados.")
-        return None
+        return 0,0
 
     cantidad_gastos = len(gastos)
     total = 0 
