@@ -1,0 +1,13 @@
+import datos 
+
+def listar_total():
+    gastos = datos.cargar_datos()["gastos"]
+    if not gastos:
+        print("No hay gastos registrados.")
+
+    cantidad_gastos = len(gastos)
+    total = 0 
+    
+    for gasto in gastos:
+        total += gasto["Valor"]
+    return cantidad_gastos, total
