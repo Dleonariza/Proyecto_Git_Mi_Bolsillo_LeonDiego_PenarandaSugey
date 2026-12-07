@@ -1,0 +1,39 @@
+import registrar_gasto
+import listar_total
+
+
+def mostrar_menu():
+    print("==========================================")
+    print("  MIBOLSILLO - FONDO DE EMPLEADOS UNIDOS  ")
+    print("==========================================")
+    print("1. Registrar gasto")
+    print("2. Listar gastos")
+    print("3. Ver total gastado")
+    print("4. Salir")
+    print("==========================================")
+
+
+def formatear_pesos(valor):
+    return "$" + f"{valor:,.0f}".replace(",", ".")
+
+def iniciar_menu():
+    while True:
+        mostrar_menu()
+        opcion = input("Seleccione una opción: ").strip()
+
+        match opcion:
+            case "1":
+                registrar_gasto.registrar_gasto()
+                print("Gasto registrado correctamente.")
+            case "2":
+                print("Esta opción estará disponible próximamente.")
+            case "3":
+                cantidad, total = listar_total.listar_total()
+                print(f"Gastos registrados: {cantidad}")
+                print(f"Total gastado: {formatear_pesos(total)}")
+            case "4":
+                print("¡Hasta pronto!")
+                break
+            case _:
+                print("Opción no válida. Intente de nuevo.")
+        print()
