@@ -5,6 +5,29 @@ Nombre del repo: `Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey` (público).
 
 Link del repo: [Github](https://github.com/Dleonariza/Proyecto_Git_Mi_Bolsillo_LeonDiego_PenarandaSugey.git "Ir a Github")
 
+## RESUMEN DEL PROYECTO
+
+**MiBolsillo** es una aplicación de consola en Python para el control de gastos del Fondo de Empleados Unidos. Desde un menú permite registrar gastos (descripción, categoría y valor), listarlos y ver la cantidad y el total gastado. Los datos se guardan en un archivo `gastos.json`.
+
+El proyecto se desarrolló entre dos estudiantes como práctica de trabajo colaborativo con Git y GitHub: ramas por funcionalidad, merge, resolución de conflictos, revert y sincronización con el repositorio remoto. Este README documenta los comandos usados en cada paso.
+
+## APORTES DE CADA INTEGRANTE
+
+### ESTUDIANTE A – DIEGO FERNANDO LEÓN ARIZA (Integrador)
+- Creó el repositorio base: estructura inicial, `main.py`, `README.md` y `.gitignore`, y el primer push.
+- Desarrolló el módulo de datos (`datos.py`) y la funcionalidad de **registrar gasto**.
+- Creó el **menú** y lo conectó con las funcionalidades; movió la inicialización del archivo de datos de `main.py` a `datos.py`.
+- Resolvió problemas de imports, agregó `gastos.json` al `.gitignore` y corrigió el conflicto de claves al listar gastos y totales.
+- Participó en el conflicto de merge de `listar_total` (cambio a `float`), y realizó el **revert** del commit `d5db1b0`.
+- Documentó en el README la configuración, el repositorio base, el merge, el conflicto y el revert.
+
+### ESTUDIANTE B – SUGEY NATHALIA PEÑARANDA GALVIS (Colaboradora)
+- Clonó el repositorio y documentó el proceso.
+- Desarrolló las funcionalidades **listar total** (`listar_total.py`) y **listar gastos** (`listar_gastos.py`), conectándola al menú.
+- Realizó refactors en `listar_total` (mejora del return y cambio del signo del total) que originaron el conflicto de merge.
+- Agregó la validación del campo de valor y corrigió la función `pedir_texto` en `registrar_gasto` (rama `fix/validar-valor`).
+- Documentó en el README el clonado, las ramas y las capturas del proceso.
+
 ## CONFIGURACIÓN
 
 ```bash
@@ -176,7 +199,6 @@ git push origin main
 
 ## 7. Revertir un cambio
 
-Un integrante sube un commit que daña algo (p. ej. el total resta):
 ```bash
 git revert d5db1b0
 # editar: cambiar float(gasto["Valor"]) por gasto["Valor"]
@@ -216,3 +238,30 @@ git branch -d fix/validar-valor
 
 ![Captura 29 – Ramas eliminadas](Imagenes/B_Eliminar%20rama%20listar_total.png)
 ![Captura 30 – Ramas eliminadas](Imagenes/B_Se%20elimina%20rama%20fixvalidar_valor.png)
+
+## 10. RESUMEN DE COMANDOS UTILIZADOS
+
+| Comando | Explicación |
+|---|---|
+| `git config --global user.name "Tu Nombre"` | Define el nombre del autor de los commits para todos los repositorios. |
+| `git config --global user.email "tu_correo@ejemplo.com"` | Define el correo del autor de los commits. |
+| `git config --global --list` | Muestra la configuración global de Git. |
+| `mkdir <carpeta> && cd <carpeta>` | Crea la carpeta del proyecto y entra en ella. |
+| `git init` | Inicializa un repositorio Git en la carpeta actual. |
+| `git branch -m main` | Renombra la rama actual a `main`. |
+| `git add .` | Agrega todos los cambios al área de preparación (staging). |
+| `git commit -m "mensaje"` | Guarda los cambios preparados como un commit con ese mensaje. |
+| `git push origin main` | Sube los commits de la rama `main` al repositorio remoto. |
+| `git clone <url>` | Copia un repositorio remoto a la máquina local. |
+| `git checkout -b <rama>` | Crea una rama nueva y cambia a ella. |
+| `git checkout <rama>` | Cambia a una rama existente. |
+| `git merge <rama>` | Une la rama indicada a la rama actual. |
+| `git merge --no-ff <rama> -m "mensaje"` | Une la rama creando siempre un commit de merge, aunque pudiera hacerse fast-forward. |
+| `git branch -d <rama>` | Elimina una rama local que ya fue unida. |
+| `git pull origin main` | Descarga los cambios de `main` del remoto y los une a la rama local. |
+| `git fetch origin` | Descarga las ramas y commits del remoto sin unirlos a la rama actual. |
+| `git revert <hash>` | Crea un commit nuevo que deshace los cambios de un commit anterior, sin borrar el historial. |
+| `git status` | Muestra el estado del árbol de trabajo: archivos modificados, sin seguimiento y listos para commit. |
+| `git log --oneline` | Lista el historial de commits en una línea por commit (hash corto y mensaje). |
+| `git branch` | Lista las ramas locales y marca con `*` la rama actual. |
+| `git revert <hash>` | Crea un commit nuevo que aplica el cambio inverso. |
