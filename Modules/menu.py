@@ -1,5 +1,6 @@
 from Modules import registrar_gasto
 from Modules import listar_total
+from Modules import listar_gastos
 
 
 def mostrar_menu():
@@ -26,7 +27,7 @@ def iniciar_menu():
                 registrar_gasto.registrar_gasto()
                 print("Gasto registrado correctamente.")
             case "2":
-                print("Esta opción estará disponible próximamente.")
+                listar_gastos.listar_gastos()
             case "3":
                 cantidad, total = listar_total.listar_total()
                 print(f"Gastos registrados: {cantidad}")
