@@ -32,9 +32,9 @@ def registrar_gasto():
     valor = pedir_valor("valor: ")
 
     gasto = {
-        "Descripcion" : descripcion,
-        "Categoria" : categoria,
-        "Valor" : valor
+        "descripcion" : descripcion,
+        "categoria" : categoria,
+        "valor" : valor
     }
 
     gastos.append(gasto)

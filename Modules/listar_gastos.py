@@ -6,5 +6,5 @@ def listar_gastos():
         print("No hay gastos registrados")
     numero = 1
     for gasto in gastos: 
-        print(f"{numero}. Descripción: {gasto["descripcion"]} | Categoría: {gasto["categoria"]} | Valor: {gasto["Valor"]}\n")
+        print(f"{numero}. Descripción: {gasto["descripcion"]} | Categoría: {gasto["categoria"]} | Valor: {gasto["valor"]}\n")
         numero += 1
