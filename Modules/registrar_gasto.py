@@ -1,13 +1,27 @@
 from Modules import datos
 
+def pedir_valor(etiqueta:str):
+    while True:
+        try:
+            valor = int(input(etiqueta))
+        except ValueError:
+            print("El valor debe ser un número.")
+            continue
+
+        if valor <= 0:
+            print("El valor debe ser mayor que cero.")
+            continue
+
+        return valor
+
 def pedir_texto(etiqueta:str):
     while True:
+        dato = input(etiqueta).strip()
 
-        dato = input(etiqueta)
+        if dato.replace(" ", "").isalpha():
+            return dato
 
-        if not dato.isalpha():
-            print("Debe ser texto.")
-        return dato
+        print("Debe ser texto.")
 
 def registrar_gasto():
     gastos_json = datos.cargar_datos()
@@ -15,7 +29,7 @@ def registrar_gasto():
 
     descripcion = pedir_texto("Descripción: ")
     categoria = pedir_texto("Categoría: ")
-    valor = int(input("Valor: "))
+    valor = pedir_valor("valor: ")
 
     gasto = {
         "Descripcion" : descripcion,
