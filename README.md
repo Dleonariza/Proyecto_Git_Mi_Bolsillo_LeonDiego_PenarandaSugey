@@ -106,3 +106,44 @@ git merge --no-ff feature/listar_total -m "merge: unir feature/listar_total a ma
 git push origin main
 ```
 ![Captura 3.1.3 – Rama feature/listar-total (B)](Imagenes/B_Merge%20listar_total.png)
+
+## 5. Conflicto de merge
+**Integrante A**
+
+```bash
+git checkout -b feature/total-float
+git fetch origin
+```
+![Captura 3.2 – Rama feature/total-float (A)](Imagenes/A_creacion_rama_total_float.png)
+![Captura 3.2.1 – git fetch origin (A)](Imagenes/A_git_fetch_origin.png)
+
+#### Cambio realizado por integrante A
+![Captura 3.2.2 – merge de rama integrante B a rama de integrante A (A)](Imagenes/A_cambio_realizado_por_A_para_conflicto.png)
+
+
+**Integrante B**
+
+### Merge del conflicto
+
+```bash
+git merge --no-ff origin/feature/total-resta -m "merge: unir rama feature/total-resta"
+```
+![Captura 3.2.3 – merge de rama integrante B a rama de integrante A (A)](Imagenes/A_merge_con_conflicto.png)
+
+![Captura 3.2.4 – conflicto](Imagenes/conflicto%20de%20git.png)
+
+```
+# CONFLICT (content): Merge conflict in Modules/listar_total.py y elegir Current / Incoming / Both
+```
+#### Explicación de solución de conflicto
+Se selecciona Current porque el primer cambio fue el de cambiar el signo + que tenia la variable total, al signo negativo. El current change traía una conversión en float a gasto["Valor"] -> float(gasto["Valor"]) que es un valor aceptable para la operación de total que suma todos valores de cada gasto.
+
+```bash
+git commit -m "refactor: 🔀 Solucion a conflicto por merge"
+git checkout main
+git merge feature/total-float
+git push origin main
+```
+![Captura 3.2.5 – luego de conflicto](Imagenes/Luego_de_conflicto.png)
+
+
