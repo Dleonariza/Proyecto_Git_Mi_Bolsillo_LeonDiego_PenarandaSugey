@@ -174,6 +174,21 @@ git push origin main
 ![Captura 22 – Sincronización](Imagenes/B_git%20pull%20origin%20main.png)
 ![Captura 23 – Sincronización](Imagenes/B_git%20push%20origin%20main.png)
 
+## 7. Revertir un cambio
+
+Un integrante sube un commit que daña algo (p. ej. el total resta):
+```bash
+git revert d5db1b0
+# editar: cambiar float(gasto["Valor"]) por gasto["Valor"]
+git add .
+git commit -m "Revert "refactor: :recycle: Se convierte el valor a float al sumar el total"
+git push origin main
+```
+
+![Captura 24 – Revertir commit](Imagenes/revert.png)
+![Captura 25 – Revertir commit](Imagenes/reverting.png)
+
+
 ## 8. CORRECIÓN DE VALIDACIÓN  
 ```bash
 git checkout main
@@ -186,8 +201,8 @@ git merge --no-ff fix/validar_valor -m "merge: union de fix/validar_valor a main
 git push origin main
 ```
 
-![Captura 24 – Corrección de validación](Imagenes/b_Git%20checkout%20-b%20fixvalidar_valor.png)
-![Captura 25 – Corrección de validación](Imagenes/B_git%20merge%20y%20origin%20main.png)
+![Captura 26 – Corrección de validación](Imagenes/b_Git%20checkout%20-b%20fixvalidar_valor.png)
+![Captura 27 – Corrección de validación](Imagenes/B_git%20merge%20y%20origin%20main.png)
 
 ## 9. Eliminar ramas unidas
 
@@ -197,7 +212,7 @@ git branch -d feature/registrar-gasto
 git branch -d feature/listar-total
 git branch -d fix/validar-valor
 ```
-![Captura 26 – Ramas eliminadas](Imagenes/A_eliminar_rama_registrar_gasto.png)
+![Captura 28 – Ramas eliminadas](Imagenes/A_eliminar_rama_registrar_gasto.png)
 
-![Captura 27 – Ramas eliminadas](Imagenes/B_Eliminar%20rama%20listar_total.png)
-![Captura 28 – Ramas eliminadas](Imagenes/B_Se%20elimina%20rama%20fixvalidar_valor.png)
+![Captura 29 – Ramas eliminadas](Imagenes/B_Eliminar%20rama%20listar_total.png)
+![Captura 30 – Ramas eliminadas](Imagenes/B_Se%20elimina%20rama%20fixvalidar_valor.png)
