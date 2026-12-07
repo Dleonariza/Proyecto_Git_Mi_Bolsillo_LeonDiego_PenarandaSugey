@@ -16,12 +16,12 @@ def pedir_valor(etiqueta:str):
 
 def pedir_texto(etiqueta:str):
     while True:
+        dato = input(etiqueta).strip()
 
-        dato = input(etiqueta)
+        if dato.replace(" ", "").isalpha():
+            return dato
 
-        if not dato.isalpha():
-            print("Debe ser texto.")
-        return dato
+        print("Debe ser texto.")
 
 def registrar_gasto():
     gastos_json = datos.cargar_datos()
