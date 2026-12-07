@@ -1,22 +1,22 @@
-# Comandos Git – Proyecto MiBolsillo
+# COMANDOS GIT – Proyecto MiBolsillo
 
 Estudiante A = Diego León (Integrador/a) · Estudiante B = Sugey Peñaranda (Colaborador/a).
 Nombre del repo: `Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey` (público).
 
-## Configuración (ambos, una sola vez)
+## CONFIGURACIÓN
 
 ```bash
 git config --global user.name "Tu Nombre"
 git config --global user.email "tu_correo@ejemplo.com"
 git config --global --list
 ```
-### Integrador
+### INTEGRADOR
 ![Captura 0 – Configuración integrador](Imagenes/A_configuracion_inicial.png)
 
-### Colaboradora
+### COLABORADORA
 ![Captura 0 – Configuración integrador](Imagenes/B_configuracion.png)
 
-## 1. Estudiante A – Repositorio base
+## 1. ESTUDIANTE A – REPOSITORIO BASE
 
 ```bash
 mkdir Proyecto_Git_Mi_Bolsillo_LeonDiego_PenarandaSugey && cd Proyecto_Git_Mi_Bolsillo_LeonDiego_PenarandaSugey
@@ -48,7 +48,7 @@ En GitHub: Settings → Collaborators → Add people (agregar a colaboradora).
 
 ![Captura 1.3 – Colaborador agregado en GitHub](Imagenes/A_agregar%20colaborador.png)
 
-## 2. Estudiante B – Clonar
+## 2. ESTUDIANTE B – CLONAR
 ```bash
 git clone https://github.com/Dleonariza/Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey.git
 cd Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey
@@ -56,9 +56,9 @@ cd Proyecto_Mi_Bolsillo_LeonDiego_PenarandaSugey
 
 ![Captura 2 – Clonar repositorio](Imagenes/B_clonar.png)
 
-## 3. Ramas de funcionalidad
+## 3. RAMAS DE FUNCIONALIDAD
 
-**Estudiante A**
+**ESTUDIANTE A**
 ```bash
 git checkout -b feature/registrar-gasto
 
@@ -71,7 +71,7 @@ git push origin main
 ```
 ![Captura 3.1 – Rama feature/registrar-gasto (A)](Imagenes/A_creacion%20rama%20registrar%20gasto.png)
 
-**Estudiante B**
+**ESTUDIANTE B**
 ```bash
 git checkout -b feature/listar-total
 git add .
@@ -82,7 +82,7 @@ git push origin main
 
 ![Captura 3.2 – Rama feature/listar-total (B)](Imagenes/B_crea%20rama%20listar_total.png)
 
-## 4. Unir a main (merge)
+## 4. UNIR A MAIN (merge)
 
 Unión feature/registrar-gasto a main:
 
@@ -108,7 +108,7 @@ git push origin main
 ![Captura 3.1.3 – Rama feature/listar-total (B)](Imagenes/B_Merge%20listar_total.png)
 
 ## 5. Conflicto de merge
-**Integrante A**
+**INTEGRANTE A**
 
 ```bash
 git checkout -b feature/total-float
@@ -121,17 +121,17 @@ git fetch origin
 ![Captura 3.2.2 – merge de rama integrante B a rama de integrante A (A)](Imagenes/A_cambio_realizado_por_A_para_conflicto.png)
 
 
-**Integrante B**
+**INTEGRANTE B**
 ```bash
 git checkout -b feature/total-resta
 ```
 ![Captura 3.2 – Rama feature/total-resta (B)](Imagenes/B_git%20checkout%20-b%20total-resta.png)
 
 
-#### Cambio realizado por integrante B
+#### CAMBIO REALIZADO POR INTEGRANTE B
 ![Captura 3.2.2 – cambio de total en función (B)](Imagenes/B_cambio%20realizado%20por%20b.png)
 
-### Merge del conflicto
+### MERGE DEL CONFLICTO
 
 ```bash
 git merge --no-ff origin/feature/total-resta -m "merge: unir rama feature/total-resta"
@@ -143,14 +143,14 @@ git merge --no-ff origin/feature/total-resta -m "merge: unir rama feature/total-
 ```
 # CONFLICT (content): Merge conflict in Modules/listar_total.py y elegir Current / Incoming / Both
 ```
-#### Explicación de solución de conflicto
+#### EXPLICACIÓN DE SOLUCIÓN DE CONFLICTO
 Se selecciona Current porque el primer cambio fue el de cambiar el signo + que tenia la variable total, al signo negativo. El current change traía una conversión en float a gasto["Valor"] -> float(gasto["Valor"]) que es un valor aceptable para la operación de total que suma todos valores de cada gasto.
-No se selecciona acept incoming change porque el total no puede restar lo que ya tiene para esta funcionalidad.
-Both acept changes no se selecciona porque la funcionalidad requiere sumar (+) para que dé el resultado esperado y no se requieren ambos cambios a la vez.
+No se selecciona accept incoming change porque el total no puede restar lo que ya tiene para esta funcionalidad.
+Both accept changes no se selecciona porque la funcionalidad requiere sumar (+) para que dé el resultado esperado y no se requieren ambos cambios a la vez.
 
 
 ```bash
-git commit -m "refactor: 🔀 Solucion a conflicto por merge"
+git commit -m "refactor: 🔀 Solución a conflicto por merge"
 git checkout main
 git merge feature/total-float
 git push origin main
@@ -158,7 +158,7 @@ git push origin main
 ![Captura 3.2.5 – luego de conflicto](Imagenes/Luego_de_conflicto.png)
 
 
-## 6. Sincronizar 
+## 6. SINCRONIZAR
 
 ```bash
 git pull origin main
@@ -168,7 +168,7 @@ git push origin main
 ![Captura 6 – Sincronización](Imagenes/B_git%20pull%20origin%20main.png)
 ![Captura 7 – Sincronización](Imagenes/B_git%20push%20origin%20main.png)
 
-## 8.CORRECIÓN DE VALIDACIÓN  
+## 8. CORRECIÓN DE VALIDACIÓN  
 ```bash
 git checkout main
 git pull origin main
