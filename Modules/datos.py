@@ -1,6 +1,6 @@
 import json
 
-ruta = "Data/gastos.json"
+ruta = "gastos.json"
 
 def cargar_datos():
     try:

@@ -1,4 +1,4 @@
-import datos
+from Modules import datos
 
 def pedir_texto(etiqueta:str):
     while True:

@@ -1,5 +1,5 @@
-import registrar_gasto
-import listar_total
+from Modules import registrar_gasto
+from Modules import listar_total
 
 
 def mostrar_menu():
