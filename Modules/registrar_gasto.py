@@ -1,5 +1,19 @@
 from Modules import datos
 
+def pedir_valor(etiqueta:str):
+    while True:
+        try:
+            valor = int(input(etiqueta))
+        except ValueError:
+            print("El valor debe ser un número.")
+            continue
+
+        if valor <= 0:
+            print("El valor debe ser mayor que cero.")
+            continue
+
+        return valor
+
 def pedir_texto(etiqueta:str):
     while True:
 
@@ -15,7 +29,7 @@ def registrar_gasto():
 
     descripcion = pedir_texto("Descripción: ")
     categoria = pedir_texto("Categoría: ")
-    valor = int(input("Valor: "))
+    valor = pedir_valor("valor: ")
 
     gasto = {
         "Descripcion" : descripcion,
