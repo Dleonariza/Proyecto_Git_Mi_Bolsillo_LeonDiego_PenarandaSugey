@@ -25,7 +25,6 @@ def iniciar_menu():
         match opcion:
             case "1":
                 registrar_gasto.registrar_gasto()
-                print("Gasto registrado correctamente.")
             case "2":
                 listar_gastos.listar_gastos()
             case "3":

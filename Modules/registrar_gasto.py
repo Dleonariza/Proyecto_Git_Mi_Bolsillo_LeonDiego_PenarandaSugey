@@ -39,3 +39,5 @@ def registrar_gasto():
 
     gastos.append(gasto)
     datos.guardar_datos(gastos_json)
+    print(f"Gasto {descripcion} registrado correctamente.")
+    input("Presione Enter para continuar...")

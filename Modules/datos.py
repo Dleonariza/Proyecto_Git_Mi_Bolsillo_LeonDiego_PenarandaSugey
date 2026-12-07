@@ -2,6 +2,13 @@ import json
 
 ruta = "gastos.json"
 
+def inicializar_archivo():
+    try:
+        with open(ruta, "x", encoding="utf-8") as archivo:
+            json.dump({"gastos": []}, archivo, indent=4, ensure_ascii=False)
+    except FileExistsError:
+        pass
+
 def cargar_datos():
     try:
         with open(ruta, "r", encoding = "utf-8") as archivo:
