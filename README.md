@@ -122,6 +122,14 @@ git fetch origin
 
 
 **Integrante B**
+```bash
+git checkout -b feature/total-resta
+```
+![Captura 3.2 – Rama feature/total-resta (B)](Imagenes/B_git%20checkout%20-b%20total-resta.png)
+
+
+#### Cambio realizado por integrante B
+![Captura 3.2.2 – cambio de total en función (B)](Imagenes/B_cambio%20realizado%20por%20b.png)
 
 ### Merge del conflicto
 
@@ -137,6 +145,9 @@ git merge --no-ff origin/feature/total-resta -m "merge: unir rama feature/total-
 ```
 #### Explicación de solución de conflicto
 Se selecciona Current porque el primer cambio fue el de cambiar el signo + que tenia la variable total, al signo negativo. El current change traía una conversión en float a gasto["Valor"] -> float(gasto["Valor"]) que es un valor aceptable para la operación de total que suma todos valores de cada gasto.
+No se selecciona acept incoming change porque el total no puede restar lo que ya tiene para esta funcionalidad.
+Both acept changes no se selecciona porque la funcionalidad requiere sumar (+) para que dé el resultado esperado y no se requieren ambos cambios a la vez.
+
 
 ```bash
 git commit -m "refactor: 🔀 Solucion a conflicto por merge"
@@ -147,3 +158,38 @@ git push origin main
 ![Captura 3.2.5 – luego de conflicto](Imagenes/Luego_de_conflicto.png)
 
 
+## 6. Sincronizar 
+
+```bash
+git pull origin main
+git push origin main
+```
+**INTEGRANTE B**
+![Captura 6 – Sincronización](Imagenes/B_git%20pull%20origin%20main.png)
+![Captura 7 – Sincronización](Imagenes/B_git%20push%20origin%20main.png)
+
+## 8.CORRECIÓN DE VALIDACIÓN  
+```bash
+git checkout main
+git pull origin main
+git checkout -b fix/validar-valor
+git add .
+git commit -m "fix: 🩹 Se agrega validación al campo de valor"
+git checkout main
+git merge --no-ff fix/validar_valor -m "merge: union de fix/validar_valor a main"
+git push origin main
+```
+
+![Captura 8 – Corrección de validación](Imagenes/b_Git%20checkout%20-b%20fixvalidar_valor.png)
+![Captura 9 – Corrección de validación](Imagenes/B_git%20merge%20y%20origin%20main.png)
+
+## 9. Eliminar ramas unidas
+
+```bash
+# local
+git branch -d feature/listar-total
+git branch -d fix/validar-valor
+```
+
+![Captura 10 – Ramas eliminadas](Imagenes/B_Eliminar%20rama%20listar_total.png)
+![Captura 10 – Ramas eliminadas](Imagenes/B_Se%20elimina%20rama%20fixvalidar_valor.png)
